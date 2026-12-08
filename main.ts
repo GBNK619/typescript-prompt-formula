@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,3 +12,9 @@ const outputDir =
 mkdirSync(outputDir, { recursive: true });
 const entryPath = join(outputDir, 'entry.txt');
 writeFileSync(entryPath, formula, 'utf8');
+
+// Read-back validation: the file on disk must be byte-identical to the formula.
+const written = readFileSync(entryPath, 'utf8');
+if (written !== formula) {
+  throw new Error('entry.txt does not match the formula');
+}
